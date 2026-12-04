@@ -54,23 +54,23 @@ The original narrative described a HIGH-to-CRITICAL revision. Without a publishe
 
 | Entity | Type | Role | Confidence |
 | --- | --- | --- | --- |
-| d.aviram | Account | חשבון terminated מיוני 2025, ללא MFA, שימש לכניסה, למיפוי, לפעילות Kerberos חשודה ולרשומת גיבוי בסטטוס DELETED | Confirmed |
-| y.shaked | Account | חשבון פעיל עם MFA, שימש לתנועה רוחבית, לאיסוף, להעלאה לענן ולשינויי שמות קבצים | Confirmed |
-| 194.63.180.117 | IP | מקור ההתחברות ל-VPN, רומניה | Confirmed |
-| 194.63.180.204 | IP | מקור ההעלאה ל-upload.aspx, אותו /24 | Suspected |
-| WKS-OPS-03 | Host | עמדת הכניסה, ממנה יצאו כל התנועות הרוחביות | Confirmed |
-| SRV-FS-01 | Host | crown-jewel, מקור 840 פעולות הקריאה | Confirmed |
-| SRV-BILLING | Host | crown-jewel, השרת עם שינויי סיומת ופתק כופר | Confirmed |
-| SRV-BKP-01 | Host | crown-jewel, השרת עם רשומת גיבוי בסטטוס DELETED | Confirmed |
-| SRV-DC-01 | Host | crown-jewel, יעד בקשות ה-Kerberos | Confirmed |
-| dmp64.exe | File | כלי גניבת אישורים שזוהה בידי Defender | Confirmed |
-| 212.143.200.14 | IP | נפסל. זו כתובת היציאה של מרידיאן עצמה. מופיעה בכל 702 רשומות הענן לאורך 90 יום ובבדיקת ה-curl השגרתית | Ruled out |
-| svc_backup | Account | נפסל. מבצע מחיקת הגיבוי הוא d.aviram, לא חשבון השירות | Ruled out |
-| svc_scada | Account | נפסל. קריאות ה-Historian שלו רצות באותה תדירות מדי לילה גם לפני האירוע וגם אחריו | Ruled out |
-| p.weiss | Account | נפסל. ללא MFA אך אינו terminated, ואין פעילות חריגה בחלון | Ruled out |
-| m.aharon | Account | נפסל. terminated וללא MFA, אך אינו מופיע כלל בחלון האירוע | Ruled out |
-| upgradeagent.exe | Process | נפסל. 48 הרצות ב-SYSTEM בין 01:30 ל-01:42, פריסת עדכון מתוזמנת, לא קשור לתקיפה | Ruled out |
-| f.nagar מקפריסין | Account | נפסל. שבע התחברויות VPN מקפריסין ביוני, כולן עם totp, נסיעה לגיטימית | Ruled out |
+| d.aviram | Account | Account marked terminated in June 2025. Linked to the VPN login without MFA, discovery, suspicious Kerberos activity, and the backup job with status `DELETED`. | Confirmed |
+| y.shaked | Account | Active account with MFA. Linked to lateral logons, file reads, cloud uploads, and file renames. | Confirmed |
+| 194.63.180.117 | IP | Source of the successful VPN login, recorded as Romania. | Confirmed |
+| 194.63.180.204 | IP | Source of the POST to `/portal/upload.aspx`. Attribution to the VPN actor remains suspected. | Suspected |
+| WKS-OPS-03 | Host | Workstation accessed after the VPN login and recorded source of the lateral logons in the timeline. | Confirmed |
+| SRV-FS-01 | Host | Critical file server associated with 840 reported read operations. | Confirmed |
+| SRV-BILLING | Host | Critical billing server where file renames and a ransom-note write were reported. | Confirmed |
+| SRV-BKP-01 | Host | Critical backup server with a job recorded as `DELETED`. Restore-point survival remains unknown. | Confirmed |
+| SRV-DC-01 | Host | Critical domain controller that recorded the Kerberos ticket requests. | Confirmed |
+| dmp64.exe | File | File flagged by Defender as a credential-dumping tool. Successful credential dumping remains unverified. | Confirmed |
+| 212.143.200.14 | IP | Meridian corporate egress address, seen in all 702 reported cloud records and the scheduled availability check. | Ruled out |
+| svc_backup | Account | Expected backup service account. The `DELETED` job record lists `d.aviram` as the actor. | Ruled out |
+| svc_scada | Account | Historian reads followed the same cadence before and after the incident in the reviewed window. | Ruled out |
+| p.weiss | Account | Account without MFA that was active. No anomalous activity was reported in the incident window. | Ruled out |
+| m.aharon | Account | Account marked terminated without MFA. It did not appear in the incident window. | Ruled out |
+| upgradeagent.exe | Process | 48 reported executions as SYSTEM between 01:30 and 01:42, consistent with a scheduled update deployment. | Ruled out |
+| f.nagar | Account | Seven VPN logins from Cyprus in June, all using TOTP. The original investigation assessed these as legitimate travel. | Ruled out |
 
 
 # 4 · Timeline
@@ -83,7 +83,7 @@ All times UTC. Rows drawn from winevent were converted from UTC+3 and are marked
 | 13/08 22:52 | winevent (+3) | WKS-OPS-03 | EventCode 4624, logon type 10 (RemoteInteractive) from the VPN pool address 10.99.7.44. | E-02 |
 | 13/08 22:58 – 23:00 | winevent (+3) | WKS-OPS-03 / d.aviram | Four 4688 process creations: whoami /groups; net group "Domain Admins" /domain; nltest /dclist:meridian.local; net view /domain. | E-03 |
 | 13/08 23:30 | weblog | WEB-PORTAL from 194.63.180.204 | POST to /portal/upload.aspx, status 200, 341 bytes. First and only request to this path in 90 days. | E-04 |
-| 14/08 00:14 – 00:18 | winevent (+3) | SRV-DC-01 / d.aviram | 63 x EventCode 4769 against 21 distinct service principals in three identical rounds, 4 to 5 seconds apart. Pattern consistent with Kerberoasting; offline cracking is not established. | E-05 |
+| 14/08 00:14 – 00:18 | winevent (+3) | SRV-DC-01 / d.aviram | 63 EventCode 4769 requests and 21 distinct `target_account` values were reported, with three identical rounds 4 to 5 seconds apart. The pattern is consistent with suspected Kerberoasting. The relationship between `target_account` and SPNs, and any offline cracking, remain unverified. | E-05 |
 | 14/08 00:52 | winevent (+3) | WKS-OPS-03 / d.aviram | EventCode 1116. Defender detection HackTool:Win32/CredDump.A on C:\Users\Public\dmp64.exe. | E-06 |
 | 14/08 02:20 | winevent (+3) | SRV-FS-01 / y.shaked | EventCode 4624, logon type 10, source WKS-OPS-03. First appearance of the second account. | E-07 |
 | 14/08 03:05 – 03:54 | fileaudit | SRV-FS-01 / y.shaked | 840 read operations totalling 3,199,999,590 bytes (3.20 GB). | E-08 |
@@ -93,7 +93,7 @@ All times UTC. Rows drawn from winevent were converted from UTC+3 and are marked
 | 14/08 05:24 | winevent (+3) | SRV-BKP-01 / d.aviram | EventCode 4624, logon type 3, source WKS-OPS-03. | E-12 |
 | 14/08 05:30 | backup | SRV-BKP-01 | NIGHTLY-FULL job status DELETED. Actor d.aviram, not the svc_backup service account. files_count 0, size_gb 0.0. | E-13 |
 | 14/08 05:58 | winevent (+3) | SRV-BILLING / y.shaked | EventCode 4624, logon type 3, source WKS-OPS-03. | E-14 |
-| 14/08 06:12 – 06:38 | fileaudit | SRV-BILLING / y.shaked | 9,412 rename operations, all appending the double extension .mrdn. All reported matching rename operations were on SRV-BILLING; broader impact is not excluded. | E-15 |
+| 14/08 06:12 – 06:38 | fileaudit | SRV-BILLING / y.shaked | 9,412 rename operations, all appending the double extension .mrdn. The rename burst and subsequent ransom-note write support suspected ransomware activity. File-content encryption, unique-file counts, and broader impact remain unverified. | E-15 |
 | 14/08 06:40 | fileaudit | SRV-BILLING / y.shaked | Write of HOW_TO_RESTORE.txt, 1,834 bytes, at the root of the Billing share. | E-16 |
 | 14/08 07:04 | weblog | WEB-PORTAL | First 503 returned to an external client. 503s continue to the end of the dataset on 15/08 11:56. | E-17 |
 | 14/08 10:00 | weblog | WEB-PORTAL | Scheduled availability check (curl, every six hours from the corporate egress address) returns 503. The 04:00 check the same morning had returned 200. | E-18 |
@@ -167,7 +167,7 @@ ATT&CK mappings describe behavior and hypotheses, not independent proof of every
 | Terminated-account VPN success | T1078.002 Valid Accounts: Domain Accounts | Login and account status reported | Alert generation and handling unknown |
 | Suspicious POST to upload.aspx | T1505.003 Web Shell, provisional | Deployment and execution unconfirmed | Unknown |
 | Domain/group discovery commands | T1087.002, T1018, T1482 | Commands reported | Unknown |
-| Burst of 4769 requests | T1558.003 Kerberoasting, suspected | 63 requests to 21 targets reported; cracking unproven | Unknown |
+| Burst of 4769 requests | T1558.003 Kerberoasting, suspected | 63 requests and 21 distinct `target_account` values reported; cracking unproven | Unknown |
 | Defender credential-dumping-tool detection | T1003 OS Credential Dumping, suspected | Event 1116 excerpt; successful dumping unproven | Defender detection present; response unknown |
 | RDP logon to file server | T1021.001 Remote Desktop Protocol | Logon type 10 from workstation reported | Unknown |
 | Bulk file-share reads | T1039 Data from Network Shared Drive | Read operations reported; unique files unknown | Unknown |
