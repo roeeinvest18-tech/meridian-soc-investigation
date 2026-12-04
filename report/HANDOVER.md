@@ -16,13 +16,13 @@ A terminated account authenticated through VPN without MFA. The reported sequenc
 | Time (UTC) | Finding | Reference |
 | --- | --- | --- |
 | 13/08 22:41 | d.aviram VPN success; mfa=none; marked terminated | E-01 |
-| 14/08 00:14–00:18 | 63 Kerberos ticket requests to 21 reported targets | E-05 |
+| 14/08 00:14–00:18 | 63 Kerberos ticket requests and 21 distinct `target_account` values reported. The distinct SPN count and offline cracking remain unverified. | E-05 |
 | 14/08 00:52 | Defender HackTool:Win32/CredDump.A detection | E-06 |
 | 14/08 03:05–03:54 | 840 read operations; 3.20 GB | E-08 |
 | 14/08 04:48 | anyone_with_link share; no expiry | E-10 |
 | 14/08 04:52–05:07 | Four archive uploads; 1.32 GB | E-11 |
 | 14/08 05:30 | Backup job DELETED status; zero files / zero GB | E-13 |
-| 14/08 06:12–06:40 | 9,412 rename operations followed by ransom-note write | E-15, E-16 |
+| 14/08 06:12–06:40 | 9,412 reported rename operations followed by a ransom-note write. File-content encryption and the unique-file count remain unverified. | E-15, E-16 |
 
 Counts are retained from the original report, not re-computed. Selected excerpts cover only some events.
 
@@ -44,4 +44,4 @@ Credential origin; successful ticket cracking or credential dumping; archive con
 
 These are recommendations, not completed actions.
 
-[Full report, query caveats, and evidence excerpts](REPORT.md) · [Interactive timeline](https://roeeinvest18-tech.github.io/meridian-soc-investigation/timeline/)
+[Full report, query caveats, and evidence excerpts](REPORT.md) · [Interactive timeline in Hebrew](https://roeeinvest18-tech.github.io/meridian-soc-investigation/timeline/)

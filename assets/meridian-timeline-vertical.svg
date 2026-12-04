@@ -67,7 +67,7 @@
 <circle cx="830" cy="540" r="9" fill="#7A5C99"/>
 <circle cx="830" cy="540" r="15" fill="none" stroke="#7A5C99" stroke-width="1.5" opacity="0.35"/>
 <text x="804" y="538" text-anchor="end" font-size="17" font-weight="bold" fill="#1A1A1A">4769 · 63 בקשות כרטיס</text>
-<text x="804" y="558" text-anchor="end" font-size="14" fill="#666">21 יעדים · חשד ל-Kerberoasting</text>
+<text x="804" y="558" text-anchor="end" font-size="14" fill="#666">21 ערכי target_account</text>
 <text x="804" y="577" text-anchor="end" font-size="12.5" font-weight="bold" fill="#7A5C99" opacity="0.9">T1558.003 · Kerberoasting</text>
 <text x="1200" y="626" text-anchor="end" font-size="17" font-weight="bold" fill="#444">00:52</text>
 <path d="M 830 540 C 830 574, 830 586, 830 620" fill="none" stroke="#9A948B" stroke-width="1.6" opacity="0.65"/>
@@ -138,14 +138,14 @@
 <circle cx="510" cy="1340" r="15" fill="none" stroke="#A8322D" stroke-width="1.5" opacity="0.35"/>
 <text x="484" y="1338" text-anchor="end" font-size="17" font-weight="bold" fill="#1A1A1A">9,412 שינויי שם</text>
 <text x="484" y="1358" text-anchor="end" font-size="14" fill="#666">סיומת mrdn. · עד 06:38</text>
-<text x="484" y="1377" text-anchor="end" font-size="12.5" font-weight="bold" fill="#A8322D" opacity="0.9">T1486 · Data Encrypted for Impact</text>
+<text x="484" y="1377" text-anchor="end" font-size="12.5" font-weight="bold" fill="#A8322D" opacity="0.9">T1486 · הצפנה לא אומתה</text>
 <text x="1200" y="1426" text-anchor="end" font-size="17" font-weight="bold" fill="#444">06:40</text>
 <path d="M 510 1340 C 510 1374, 510 1386, 510 1420" fill="none" stroke="#9A948B" stroke-width="1.6" opacity="0.65"/>
 <circle cx="510" cy="1420" r="9" fill="#A8322D"/>
 <circle cx="510" cy="1420" r="15" fill="none" stroke="#A8322D" stroke-width="1.5" opacity="0.35"/>
 <text x="484" y="1418" text-anchor="end" font-size="17" font-weight="bold" fill="#1A1A1A">HOW_TO_RESTORE.txt</text>
 <text x="484" y="1438" text-anchor="end" font-size="14" fill="#666">1,834 בתים · פתק כופר</text>
-<text x="484" y="1457" text-anchor="end" font-size="12.5" font-weight="bold" fill="#A8322D" opacity="0.9">T1486 · Data Encrypted for Impact</text>
+<text x="484" y="1457" text-anchor="end" font-size="12.5" font-weight="bold" fill="#A8322D" opacity="0.9">T1486 · הצפנה לא אומתה</text>
 <text x="1200" y="1506" text-anchor="end" font-size="17" font-weight="bold" fill="#444">07:04</text>
 <path d="M 510 1420 C 510 1454, 670 1466, 670 1500" fill="none" stroke="#9A948B" stroke-width="1.6" opacity="0.65"/>
 <circle cx="670" cy="1500" r="9" fill="#A8322D"/>

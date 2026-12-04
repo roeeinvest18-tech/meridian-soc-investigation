@@ -173,9 +173,9 @@ const EVENTS = [
    query:'index=meridian sourcetype=weblog method=POST uri_path="/portal/upload.aspx"\n| table _time src_ip status bytes_out'},
 
   {ref:"E-05", time:"00:14", lane:"winevent", phase:"cred",
-   title:"4769 · 63 בקשות כרטיס", sub:"21 יעדים · חשד ל-Kerberoasting",
+   title:"4769 · 63 בקשות כרטיס", sub:"21 ערכי target_account",
    mitre:"T1558.003 · Kerberoasting", source:"winevent (+3)",
-   detail:"63 בקשות כרטיס Kerberos מהחשבון d.aviram אל 21 יעדים מדווחים, בשלושה סבבים זהים בהפרשי 4-5 שניות. הדפוס תואם חשד ל-Kerberoasting. לא הוכח פיצוח כרטיסים; יש לאמת אם target_account מייצג חשבונות שירות או SPNs לפני פירוש הספירה.",
+   detail:"63 בקשות כרטיס Kerberos מהחשבון d.aviram עם 21 ערכי target_account ייחודיים לפי הדוח, בשלושה סבבים זהים בהפרשי 4-5 שניות. הדפוס תואם חשד ל-Kerberoasting. לא הוכח פיצוח כרטיסים; יש לאמת אם target_account מייצג חשבונות שירות או SPNs לפני פירוש הספירה.",
    query:'index=meridian sourcetype=winevent EventCode=4769 actor="d.aviram"\n| eval _time=_time-10800 | stats count dc(target_account) as services min(_time) max(_time)'},
 
   {ref:"E-06", time:"00:52", lane:"winevent", phase:"cred",
@@ -235,13 +235,13 @@ const EVENTS = [
 
   {ref:"E-15", time:"06:12", lane:"fileaudit", phase:"impact",
    title:"9,412 שינויי שם", sub:"סיומת mrdn. · עד 06:38",
-   mitre:"T1486 · Data Encrypted for Impact", source:"fileaudit",
+   mitre:"T1486 · הצפנה לא אומתה", source:"fileaudit",
    detail:"9,412 פעולות rename, כולן על SRV-BILLING בלבד, כולן בהוספת סיומת כפולה .mrdn. שינויי שם אינם מוכיחים כשלעצמם הצפנת תוכן או ספירה של קבצים ייחודיים. לא דווחו פעולות rename תואמות בשרתים אחרים; השפעה רחבה יותר אינה נשללת.",
    query:'index=meridian sourcetype=fileaudit action=rename\n| stats count min(_time) max(_time) by server'},
 
   {ref:"E-16", time:"06:40", lane:"fileaudit", phase:"impact",
    title:"HOW_TO_RESTORE.txt", sub:"1.8KB · פתק כופר",
-   mitre:"T1486 · Data Encrypted for Impact", source:"fileaudit",
+   mitre:"T1486 · הצפנה לא אומתה", source:"fileaudit",
    detail:"קובץ פתק כופר בגודל 1.8KB נכתב בשורש שיתוף החיוב, אחרי סיום שינויי השם. תוכן הפתק אינו מפורסם; אין להסיק מהשם בלבד את פרטי הדרישה.",
    query:'index=meridian sourcetype=fileaudit object_path="*HOW_TO_RESTORE*"\n| table _time actor object_path bytes_out'},
 
